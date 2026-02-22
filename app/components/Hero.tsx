@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Zap } from "lucide-react";
 import { useRef } from "react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/070089d0-60fe-488f-9de8-7fe6a7392b0e";
+const CHECKOUT_URL = "/termos";
 
 const words = ["Anúncios", "+", "Redes", "Sociais.", "Presença", "total."];
 

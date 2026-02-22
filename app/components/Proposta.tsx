@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Check, Clock, Shield, ArrowRight, Sparkles } from "lucide-react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/070089d0-60fe-488f-9de8-7fe6a7392b0e";
+const CHECKOUT_URL = "/termos";
 
 const entregaveisProgram = [
   "Funil APQ — até 32 peças de anúncios",
