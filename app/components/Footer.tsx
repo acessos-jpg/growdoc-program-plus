@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "https://checkout.barte.com/payment-link/070089d0-60fe-488f-9de8-7fe6a7392b0e";
 
 export default function Footer() {
   return (
@@ -76,12 +76,12 @@ export default function Footer() {
             transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             className="inline-flex items-center gap-3 bg-[#01FEC2] text-[#131515] font-bold text-xl px-12 py-5 rounded-full"
           >
-            Quero pacientes qualificados
+            Quero presença digital completa
             <ArrowRight className="w-6 h-6" />
           </motion.a>
 
           <p className="mt-6 text-white/20 text-sm">
-            R$2.997/mês · Plano semestral · Setup grátis
+            R$4.200/mês · Plano semestral · Setup grátis
           </p>
         </motion.div>
       </div>

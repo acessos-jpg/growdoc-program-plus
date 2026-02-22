@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Globe, MapPin, Camera, BarChart3, Users, Megaphone, ArrowUpRight } from "lucide-react";
+import { Globe, MapPin, Camera, BarChart3, Users, Megaphone, ArrowUpRight, Instagram } from "lucide-react";
 
 export default function Entregaveis() {
   return (
@@ -17,8 +17,8 @@ export default function Entregaveis() {
         >
           <span className="text-[#01FEC2] text-sm font-semibold tracking-widest uppercase">O que você recebe</span>
           <h2 className="mt-3 text-4xl md:text-5xl font-bold leading-tight max-w-2xl">
-            6 entregáveis que geram{" "}
-            <span className="text-gradient">pacientes todo mês</span>
+            7 entregáveis para presença{" "}
+            <span className="text-gradient">digital completa</span>
           </h2>
         </motion.div>
 
@@ -191,7 +191,7 @@ export default function Entregaveis() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
             whileHover={{ y: -6 }}
-            className="md:col-span-2 relative bg-[#1a1d1d] border border-[#2a2e2e] hover:border-[#01FEC2]/20 rounded-3xl p-7 overflow-hidden group transition-all duration-300"
+            className="relative bg-[#1a1d1d] border border-[#2a2e2e] hover:border-[#01FEC2]/20 rounded-3xl p-7 overflow-hidden group transition-all duration-300"
           >
             <span className="text-7xl font-bold text-white/3 absolute top-4 right-8 select-none">06</span>
 
@@ -200,17 +200,60 @@ export default function Entregaveis() {
             </div>
 
             <h3 className="text-xl font-bold mb-2">Suporte à sua secretária</h3>
-            <p className="text-white/45 text-sm leading-relaxed mb-4 max-w-md">
-              Ajudamos sua secretária (física ou virtual) na condução e conversão dos leads em consultas.
-              Não importa se você tem atendente no consultório ou remoto — nós apoiamos ela a fechar mais pacientes.
+            <p className="text-white/45 text-sm leading-relaxed mb-4">
+              Ajudamos sua secretária na condução e conversão dos leads em consultas.
             </p>
 
             <div className="flex flex-wrap gap-2">
-              {["Treinamento", "Scripts de abordagem", "Acompanhamento"].map((tag) => (
+              {["Treinamento", "Scripts", "Acompanhamento"].map((tag) => (
                 <span key={tag} className="text-xs text-[#01FEC2]/70 bg-[#01FEC2]/6 border border-[#01FEC2]/12 px-2.5 py-1 rounded-full">
                   {tag}
                 </span>
               ))}
+            </div>
+          </motion.div>
+
+          {/* Gestão de Redes Sociais — EXCLUSIVO PROGRAM PLUS */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.35 }}
+            whileHover={{ y: -6 }}
+            className="md:col-span-2 relative bg-[#1a1d1d] border border-[#01FEC2]/30 rounded-3xl p-7 overflow-hidden group transition-all duration-300"
+            style={{ boxShadow: "0 0 40px rgba(1,254,194,0.08)" }}
+          >
+            <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-[#01FEC2]/5 blur-[40px] group-hover:bg-[#01FEC2]/10 transition-colors duration-500" />
+            <span className="text-7xl font-bold text-white/3 absolute top-4 right-8 select-none">07</span>
+
+            <div className="absolute top-4 left-4">
+              <span className="bg-[#01FEC2] text-[#131515] text-[10px] font-bold px-2 py-1 rounded-full">
+                EXCLUSIVO PLUS
+              </span>
+            </div>
+
+            <div className="w-12 h-12 rounded-xl bg-[#01FEC2]/10 flex items-center justify-center mb-5 group-hover:bg-[#01FEC2]/20 transition-colors mt-4">
+              <Instagram className="w-6 h-6 text-[#01FEC2]" />
+            </div>
+
+            <h3 className="text-xl font-bold mb-2">Gestão de Redes Sociais</h3>
+            <p className="text-white/45 text-sm leading-relaxed mb-4 max-w-lg">
+              8 posts estratégicos mensais com copy + design. Mix de Reels, Carrosséis e Estáticos.
+              Você grava os vídeos, nós editamos e entregamos em dois formatos: com CTA para anúncios e sem CTA para postagem orgânica.
+            </p>
+
+            <div className="flex flex-wrap gap-2 mb-3">
+              {["8 posts/mês", "Reels + Carrosséis", "Edição de vídeo", "Meta Business"].map((tag) => (
+                <span key={tag} className="text-xs text-[#01FEC2]/80 bg-[#01FEC2]/8 border border-[#01FEC2]/15 px-2.5 py-1 rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-3 pt-3 border-t border-white/5">
+              <p className="text-white/30 text-xs leading-relaxed">
+                <strong className="text-[#01FEC2]/60">Fluxo:</strong> Envio da copy → Criação das peças → Validação → Agendamento via Meta Business
+              </p>
             </div>
           </motion.div>
         </div>
