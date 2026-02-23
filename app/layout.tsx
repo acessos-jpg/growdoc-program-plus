@@ -5,9 +5,9 @@ export const metadata: Metadata = {
   title: "Proposta Comercial — GrowDoc Program Plus",
   description: "Marketing médico completo: tráfego pago + gestão de redes sociais. 8 posts mensais, Reels, Carrosséis e muito mais.",
   icons: {
-    icon: "/images/logo.png",
-    shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: "/images/favicon.png",
+    shortcut: "/images/favicon.png",
+    apple: "/images/favicon.png",
   },
 };
 
