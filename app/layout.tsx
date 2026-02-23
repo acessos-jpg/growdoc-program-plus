@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Proposta Comercial — GrowDoc Program",
-  description: "Marketing médico completo: tráfego pago, landing page, CRM e muito mais.",
+  title: "Proposta Comercial — GrowDoc Program Plus",
+  description: "Marketing médico completo: tráfego pago + gestão de redes sociais. 8 posts mensais, Reels, Carrosséis e muito mais.",
+  icons: {
+    icon: "/images/logo.png",
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
 };
 
 export default function RootLayout({
