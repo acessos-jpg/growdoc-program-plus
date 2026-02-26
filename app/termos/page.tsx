@@ -42,7 +42,6 @@ const pontosPrincipais = [
     itens: [
       { tipo: "info", texto: "Valor mensal: R$4.200,00" },
       { tipo: "info", texto: "Valores pagos não serão reembolsados" },
-      { tipo: "info", texto: "Setup de R$1.000 cortado para novos clientes" },
       { tipo: "info", texto: "A GrowDoc não garante resultados comerciais (pacientes, faturamento etc.) — nosso compromisso é com os itens entregues" },
     ],
   },
@@ -50,9 +49,9 @@ const pontosPrincipais = [
 
 const termosCompletos = `CONTRATO DE PRESTAÇÃO DE SERVIÇOS — GROWDOC PROGRAM PLUS
 
-CONTRATADA: UPLEVEL EMPREENDIMENTOS LTDA.
-CNPJ: 40.336.481/0001-25
-Sede: Barueri/SP
+CONTRATADA: GROWDOC LTDA.
+CNPJ: 65.329.313/0001-33
+Sede: Belo Horizonte/MG
 Contato: financeiro@growdoc.com.br
 
 CONTRATANTE: Identificado no momento da compra (dados fornecidos na plataforma de pagamento).
@@ -78,7 +77,6 @@ f) Fluxo: envio da copy → criação das peças → validação → agendamento
 
 4. PAGAMENTO
 Valor mensal: R$ 4.200,00 (quatro mil e duzentos reais), pagável mensalmente via PIX, boleto ou cartão de crédito.
-Setup: R$ 1.000,00 (mil reais) — cortado para novos clientes.
 O link de pagamento tem validade de 5 dias corridos.
 
 5. PRAZO E VIGÊNCIA
@@ -93,7 +91,7 @@ O encerramento da contratação exige comunicação formal por escrito (e-mail o
 Os valores pagos não são restituídos em hipótese alguma, independentemente do motivo do encerramento. Isso inclui pagamentos antecipados de múltiplos meses ou períodos: caso o Contratante opte por encerrar a contratação antes de usufruir de todos os meses pagos antecipadamente, os valores referentes aos meses não utilizados não serão devolvidos nem convertidos em crédito, salvo acordo expresso por escrito entre as partes.
 
 8. ISENÇÃO DE GARANTIA DE RESULTADO
-A Uplevel se exime de qualquer garantia de resultado comercial, incluindo, mas não se limitando a: número de pacientes gerados, taxa de conversão, retorno financeiro ou faturamento. O objetivo da GrowDoc é a entrega de leads qualificados (potenciais pacientes) e a gestão de presença digital; a conversão desses contatos em consultas e procedimentos depende de fatores externos à execução dos serviços, como disponibilidade de agenda, habilidade de atendimento e perfil do consultório. A Contratada se compromete exclusivamente com a entrega dos itens descritos no objeto deste contrato.
+A GrowDoc se exime de qualquer garantia de resultado comercial, incluindo, mas não se limitando a: número de pacientes gerados, taxa de conversão, retorno financeiro ou faturamento. O objetivo da GrowDoc é a entrega de leads qualificados (potenciais pacientes) e a gestão de presença digital; a conversão desses contatos em consultas e procedimentos depende de fatores externos à execução dos serviços, como disponibilidade de agenda, habilidade de atendimento e perfil do consultório. A Contratada se compromete exclusivamente com a entrega dos itens descritos no objeto deste contrato.
 
 9. APROVAÇÃO TÁCITA DE ENTREGÁVEIS
 Materiais, peças e entregáveis enviados para aprovação serão considerados automaticamente aprovados caso o Contratante não manifeste objeção por escrito em até 5 (cinco) dias corridos após o envio. Revisões solicitadas após esse prazo poderão estar sujeitas a cobranças adicionais.
@@ -114,7 +112,7 @@ Em caso de descumprimento não sanado em 30 dias, a parte infratora estará suje
 Os dados pessoais fornecidos pelo Contratante serão utilizados exclusivamente para execução deste contrato e comunicação relacionada ao projeto, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
 
 15. FORO
-Comarca de Barueri/SP, com renúncia a qualquer outro, por mais privilegiado que seja.
+Comarca de Belo Horizonte/MG, com renúncia a qualquer outro, por mais privilegiado que seja.
 
 Ao clicar em "Entendi, quero começar!", o Contratante declara ter lido, compreendido e concordado integralmente com todos os termos acima. Este aceite eletrônico tem validade jurídica equivalente a uma assinatura, sendo registrado com data, hora e identificação do dispositivo, nos termos do art. 10 da MP nº 2.200-2/2001.
 
@@ -392,7 +390,7 @@ export default function TermosPage() {
 
         {/* Rodapé */}
         <p className="text-center text-white/15 text-xs mt-10">
-          UPLEVEL EMPREENDIMENTOS LTDA. · CNPJ 40.336.481/0001-25 · Barueri/SP
+          GROWDOC LTDA. · CNPJ 65.329.313/0001-33 · Belo Horizonte/MG
         </p>
       </div>
     </main>
