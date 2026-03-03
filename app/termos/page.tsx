@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Check, Shield, Clock, FileText, ArrowRight, AlertCircle, Info } from "lucide-react";
 import confetti from "canvas-confetti";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/070089d0-60fe-488f-9de8-7fe6a7392b0e";
+const CHECKOUT_URL = "https://checkout.barte.com/payment-link/c54ede11-44be-488f-bba3-d1ad2598f71f";
 const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwMsMAp-HVv_LiVTntFFNk-zznUUKj0usBgpfH_LaojDG_Y_b0pt6KQF2LDfevBrUk/exec";
 
 const pontosPrincipais = [

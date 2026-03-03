@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Eye, MousePointerClick, MessageCircle } from "lucide-react";
 
-const CHECKOUT_URL = "https://checkout.barte.com/payment-link/8018b5da-ec73-451f-a564-f520eee1b376";
+const CHECKOUT_URL = "https://checkout.barte.com/payment-link/c54ede11-44be-488f-bba3-d1ad2598f71f";
 
 const messages = [
   {
