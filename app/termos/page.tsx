@@ -8,6 +8,7 @@ import confetti from "canvas-confetti";
 
 const CHECKOUT_URL = "https://checkout.barte.com/payment-link/c54ede11-44be-488f-bba3-d1ad2598f71f";
 const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwMsMAp-HVv_LiVTntFFNk-zznUUKj0usBgpfH_LaojDG_Y_b0pt6KQF2LDfevBrUk/exec";
+const FORMSPREE_URL = "https://formspree.io/f/xpqjvelq";
 
 const pontosPrincipais = [
   {
@@ -20,6 +21,7 @@ const pontosPrincipais = [
       { tipo: "ok", texto: "CRM GrowDoc — sem custo adicional" },
       { tipo: "ok", texto: "Ensaio ART.IA — 5 fotos profissionais" },
       { tipo: "ok", texto: "Suporte à sua secretária" },
+      { tipo: "ok", texto: "Manual de Sobrevivência do Marketing Médico (livro digital)" },
       { tipo: "ok", texto: "8 Posts/mês — Reels, Carrosséis e Estáticos" },
       { tipo: "ok", texto: "Edição de vídeo inclusa" },
       { tipo: "ok", texto: "Gestão via Meta Business" },
@@ -65,7 +67,8 @@ b) Landing Page de alta conversão (hospedada no domínio GrowDoc);
 c) Ficha Google Meu Negócio configurada com palavras-chave de SEO;
 d) CRM GrowDoc — sistema próprio de gestão de contatos, sem custo adicional;
 e) Ensaio ART.IA — 5 fotos profissionais geradas com IA;
-f) Suporte à secretária (física ou virtual) para condução e conversão de leads.
+f) Suporte à secretária (física ou virtual) para condução e conversão de leads;
+g) Manual de Sobrevivência do Marketing Médico — livro digital exclusivo GrowDoc, disponível para consumo enquanto a assinatura estiver ativa.
 
 3. ENTREGÁVEIS DE REDES SOCIAIS (EXCLUSIVO PLUS)
 a) 8 posts estratégicos mensais (copy + design);
@@ -143,6 +146,10 @@ async function registrarAceite() {
 export default function TermosPage() {
   const [acordoMarcado, setAcordoMarcado] = useState(false);
   const [termosAbertos, setTermosAbertos] = useState(false);
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+
+  const podeProsseguir = acordoMarcado && nome.trim().length > 2 && email.includes("@");
 
   const handleCheckbox = (checked: boolean) => {
     setAcordoMarcado(checked);
@@ -158,8 +165,24 @@ export default function TermosPage() {
   };
 
   const handleConcordar = async (e: React.MouseEvent) => {
-    if (!acordoMarcado) { e.preventDefault(); return; }
+    if (!podeProsseguir) { e.preventDefault(); return; }
+    e.preventDefault();
     registrarAceite();
+    try {
+      await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          nome,
+          email,
+          plano: "GrowDoc Program Plus",
+          url: window.location.href,
+          userAgent: navigator.userAgent,
+          timestamp: new Date().toISOString(),
+        }),
+      });
+    } catch (_) {}
+    window.open(CHECKOUT_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -331,10 +354,26 @@ export default function TermosPage() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
-                className="mt-4 flex items-center gap-2 text-[#01FEC2] text-sm font-medium"
+                className="mt-4 space-y-3"
               >
-                <span className="text-lg">🎉</span>
-                Ótimo! Você está a um passo de transformar sua presença digital.
+                <p className="flex items-center gap-2 text-[#01FEC2] text-sm font-medium">
+                  <span className="text-lg">🎉</span>
+                  Ótimo! Só mais um passo antes de prosseguir.
+                </p>
+                <input
+                  type="text"
+                  placeholder="Seu nome completo"
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  className="w-full bg-[#1a1d1d] border border-[#2a2e2e] focus:border-[#01FEC2]/40 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition-colors"
+                />
+                <input
+                  type="email"
+                  placeholder="Seu e-mail"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-[#1a1d1d] border border-[#2a2e2e] focus:border-[#01FEC2]/40 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition-colors"
+                />
               </motion.div>
             )}
           </AnimatePresence>
@@ -361,14 +400,12 @@ export default function TermosPage() {
           transition={{ duration: 0.4, delay: 0.8 }}
         >
           <motion.a
-            href={acordoMarcado ? CHECKOUT_URL : undefined}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={podeProsseguir ? CHECKOUT_URL : undefined}
             onClick={handleConcordar}
-            whileHover={acordoMarcado ? { scale: 1.02 } : {}}
-            whileTap={acordoMarcado ? { scale: 0.98 } : {}}
+            whileHover={podeProsseguir ? { scale: 1.02 } : {}}
+            whileTap={podeProsseguir ? { scale: 0.98 } : {}}
             className={`flex items-center justify-center gap-3 w-full font-bold text-base py-4 rounded-2xl transition-all duration-300 ${
-              acordoMarcado
+              podeProsseguir
                 ? "bg-[#01FEC2] text-[#131515] cursor-pointer shadow-[0_0_40px_rgba(1,254,194,0.25)]"
                 : "bg-white/5 text-white/25 cursor-not-allowed border border-white/10"
             }`}
@@ -377,9 +414,9 @@ export default function TermosPage() {
             <ArrowRight className="w-5 h-5" />
           </motion.a>
 
-          {!acordoMarcado && (
+          {!podeProsseguir && (
             <p className="text-center text-white/25 text-xs mt-3">
-              Marque a caixa acima para continuar
+              {!acordoMarcado ? "Marque a caixa acima para continuar" : "Preencha nome e e-mail para continuar"}
             </p>
           )}
 
