@@ -7,8 +7,9 @@ import { Check, Shield, Clock, FileText, ArrowRight, AlertCircle, Info } from "l
 import confetti from "canvas-confetti";
 
 const CHECKOUT_URL = "https://checkout.barte.com/payment-link/c54ede11-44be-488f-bba3-d1ad2598f71f";
-const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwMsMAp-HVv_LiVTntFFNk-zznUUKj0usBgpfH_LaojDG_Y_b0pt6KQF2LDfevBrUk/exec";
-const FORMSPREE_URL = "https://formspree.io/f/xpqjvelq";
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbycap7g8OWi2A64SsQ2hkeqhie4SeqRnXXsnrM8QVb9RT_Fy7KsV8Mzw_pBSbLT71Zf/exec";
+const PLANO = "GrowDoc Program Plus";
+const ENTREGAVEIS = "Campanhas Google Ads + Meta Ads APQ (ate 32 pecas), CRM GrowDoc, Landing Page, Google Meu Negocio (SEO), Ensaio ART.IA (5 fotos), Suporte secretaria, 8 Posts/mes (Reels + Carrosseis + Estaticos), Manual de Sobrevivencia do Marketing Medico";
 
 const pontosPrincipais = [
   {
@@ -121,26 +122,10 @@ Ao clicar em "Entendi, quero começar!", o Contratante declara ter lido, compree
 
 A confirmação do pagamento constitui aceite integral e irrevogável de todos os termos e condições desta contratação, independentemente de qualquer outra formalidade.`;
 
-async function registrarAceite() {
-  if (!WEBHOOK_URL) return;
-  try {
-    let ip = "desconhecido";
-    try {
-      const r = await fetch("https://api.ipify.org?format=json");
-      const d = await r.json();
-      ip = d.ip;
-    } catch {}
-
-    const body = new URLSearchParams({
-      timestamp: new Date().toISOString(),
-      plano: "GrowDoc Program Plus",
-      ip,
-      userAgent: navigator.userAgent.substring(0, 250),
-      url: window.location.href,
-    });
-
-    fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", body });
-  } catch {}
+function registrarAceite(nome: string, email: string) {
+  const timestamp = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  const params = new URLSearchParams({ nome, email, cpf: "-", telefone: "-", valorPago: "R$ 4.200,00/mes", entregaveis: ENTREGAVEIS, plano: PLANO, timestamp, ip: "-" });
+  try { navigator.sendBeacon(`${WEBHOOK_URL}?${params.toString()}`); } catch { new window.Image().src = `${WEBHOOK_URL}?${params.toString()}`; }
 }
 
 export default function TermosPage() {
@@ -164,25 +149,11 @@ export default function TermosPage() {
     }
   };
 
-  const handleConcordar = async (e: React.MouseEvent) => {
+  const handleConcordar = (e: React.MouseEvent) => {
     if (!podeProsseguir) { e.preventDefault(); return; }
     e.preventDefault();
-    registrarAceite();
-    try {
-      await fetch(FORMSPREE_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          nome,
-          email,
-          plano: "GrowDoc Program Plus",
-          url: window.location.href,
-          userAgent: navigator.userAgent,
-          timestamp: new Date().toISOString(),
-        }),
-      });
-    } catch (_) {}
-    window.open(CHECKOUT_URL, "_blank", "noopener,noreferrer");
+    registrarAceite(nome, email);
+    window.open(CHECKOUT_URL, "_blank");
   };
 
   return (
