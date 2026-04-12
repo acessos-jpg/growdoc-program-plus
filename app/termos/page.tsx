@@ -8,6 +8,7 @@ import confetti from "canvas-confetti";
 
 const CHECKOUT_URL = "https://checkout.barte.com/payment-link/c54ede11-44be-488f-bba3-d1ad2598f71f";
 const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbycap7g8OWi2A64SsQ2hkeqhie4SeqRnXXsnrM8QVb9RT_Fy7KsV8Mzw_pBSbLT71Zf/exec";
+const FORMSPREE_URL = "https://formspree.io/f/xpqjvelq";
 const PLANO = "GrowDoc Program Plus";
 const ENTREGAVEIS = "Campanhas Google Ads + Meta Ads APQ (ate 32 pecas), CRM GrowDoc, Landing Page, Google Meu Negocio (SEO), Ensaio ART.IA (5 fotos), Suporte secretaria, 8 Posts/mes (Reels + Carrosseis + Estaticos), Manual de Sobrevivencia do Marketing Medico";
 
@@ -122,10 +123,15 @@ Ao clicar em "Entendi, quero começar!", o Contratante declara ter lido, compree
 
 A confirmação do pagamento constitui aceite integral e irrevogável de todos os termos e condições desta contratação, independentemente de qualquer outra formalidade.`;
 
-function registrarAceite(nome: string, email: string) {
+async function registrarAceite(nome: string, email: string, cpf: string, cep: string) {
   const timestamp = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
-  const params = new URLSearchParams({ nome, email, cpf: "-", telefone: "-", valorPago: "R$ 4.200,00/mes", entregaveis: ENTREGAVEIS, plano: PLANO, timestamp, ip: "-" });
-  try { navigator.sendBeacon(`${WEBHOOK_URL}?${params.toString()}`); } catch { new window.Image().src = `${WEBHOOK_URL}?${params.toString()}`; }
+  const params = new URLSearchParams({ nome, email, cpf, cep, telefone: "-", valorPago: "R$ 4.200,00/mes", entregaveis: ENTREGAVEIS, plano: PLANO, timestamp, ip: "-" });
+  new window.Image().src = `${WEBHOOK_URL}?${params.toString()}`;
+  await fetch(FORMSPREE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ nome, email, cpf, cep, plano: PLANO, valorPago: "R$ 4.200,00/mes", timestamp }),
+  });
 }
 
 export default function TermosPage() {
@@ -133,8 +139,10 @@ export default function TermosPage() {
   const [termosAbertos, setTermosAbertos] = useState(false);
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
+  const [cpf, setCpf] = useState("");
+  const [cep, setCep] = useState("");
 
-  const podeProsseguir = acordoMarcado && nome.trim().length > 2 && email.includes("@");
+  const podeProsseguir = acordoMarcado && nome.trim().length > 2 && email.includes("@") && cpf.trim().length >= 11 && cep.replace(/\D/g, "").length === 8;
 
   const handleCheckbox = (checked: boolean) => {
     setAcordoMarcado(checked);
@@ -149,10 +157,10 @@ export default function TermosPage() {
     }
   };
 
-  const handleConcordar = (e: React.MouseEvent) => {
+  const handleConcordar = async (e: React.MouseEvent) => {
     if (!podeProsseguir) { e.preventDefault(); return; }
     e.preventDefault();
-    registrarAceite(nome, email);
+    await registrarAceite(nome, email, cpf, cep);
     window.open(CHECKOUT_URL, "_blank");
   };
 
@@ -329,7 +337,7 @@ export default function TermosPage() {
               >
                 <p className="flex items-center gap-2 text-[#01FEC2] text-sm font-medium">
                   <span className="text-lg">🎉</span>
-                  Ótimo! Só mais um passo antes de prosseguir.
+                  Ótimo! Só mais alguns campos para registrar seu aceite.
                 </p>
                 <input
                   type="text"
@@ -343,6 +351,21 @@ export default function TermosPage() {
                   placeholder="Seu e-mail"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-[#1a1d1d] border border-[#2a2e2e] focus:border-[#01FEC2]/40 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition-colors"
+                />
+                <input
+                  type="text"
+                  placeholder="CPF ou CNPJ"
+                  value={cpf}
+                  onChange={(e) => setCpf(e.target.value)}
+                  className="w-full bg-[#1a1d1d] border border-[#2a2e2e] focus:border-[#01FEC2]/40 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition-colors"
+                />
+                <input
+                  type="text"
+                  placeholder="CEP"
+                  value={cep}
+                  onChange={(e) => setCep(e.target.value)}
+                  maxLength={9}
                   className="w-full bg-[#1a1d1d] border border-[#2a2e2e] focus:border-[#01FEC2]/40 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition-colors"
                 />
               </motion.div>
@@ -387,7 +410,7 @@ export default function TermosPage() {
 
           {!podeProsseguir && (
             <p className="text-center text-white/25 text-xs mt-3">
-              {!acordoMarcado ? "Marque a caixa acima para continuar" : "Preencha nome e e-mail para continuar"}
+              {!acordoMarcado ? "Marque a caixa acima para continuar" : "Preencha todos os campos para continuar"}
             </p>
           )}
 
